@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSOCIETY PORTAL</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Courier New", monospace;
+}
+
+body{
+background:black;
+color:white;
+display:flex;
+height:100vh;
+overflow:hidden;
+}
+
+/* MATRIX */
+
+#matrix{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-2;
+opacity:0.12;
+}
+
+/* SCREEN EFFECTS */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+linear-gradient(
+rgba(255,0,80,0.03),
+rgba(0,0,0,0.08)
+);
+pointer-events:none;
+animation:flicker 0.12s infinite;
+z-index:999;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background:
+repeating-linear-gradient(
+to bottom,
+rgba(255,255,255,0.03),
+rgba(255,255,255,0.03) 1px,
+transparent 1px,
+transparent 4px
+);
+pointer-events:none;
+z-index:998;
+}
+
+@keyframes flicker{
+0%{opacity:0.8;}
+50%{opacity:1;}
+100%{opacity:0.85;}
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+background:#020202;
+border-right:2px solid #bb33ff;
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:15px;
+overflow:auto;
+}
+
+.logo{
+color:#bb33ff;
+font-size:30px;
+font-weight:bold;
+margin-bottom:20px;
+text-shadow:0 0 12px #bb33ff;
+}
+
+.nav-btn{
+padding:14px;
+background:#0c0c0c;
+border:1px solid #bb33ff;
+border-radius:12px;
+color:#00ff66;
+cursor:pointer;
+transition:0.3s;
+}
+
+.nav-btn:hover{
+background:#220033;
+transform:translateX(5px);
+}
+
+/* SYSTEM BOX */
+
+.system-box{
+margin-top:auto;
+padding:15px;
+border:1px solid #bb33ff;
+border-radius:12px;
+background:#080008;
+font-size:14px;
+line-height:1.8;
+color:#00ff66;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:20px;
+overflow:auto;
+background:
+rgba(0,0,0,0.92);
+}
+
+/* TOPBAR */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+border:2px solid #bb33ff;
+padding:15px;
+border-radius:15px;
+background:#090909;
+}
+
+.topbar h1{
+color:#bb33ff;
+text-shadow:0 0 10px #bb33ff;
+}
+
+.clock{
+font-size:28px;
+color:#00ff66;
+}
+
+#searchBar{
+padding:12px;
+width:300px;
+background:#0a0a0a;
+border:2px solid #bb33ff;
+border-radius:12px;
+color:#00ff66;
+outline:none;
+}
+
+/* BANNER */
+
+.banner{
+position:relative;
+width:100%;
+height:340px;
+overflow:hidden;
+border-radius:20px;
+border:3px solid #bb33ff;
+margin-bottom:25px;
+background:black;
+}
+
+.banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(0.35);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:
+linear-gradient(
+to right,
+rgba(0,0,0,0.95),
+rgba(0,0,0,0.25)
+);
+z-index:1;
+}
+
+.banner-text{
+position:absolute;
+z-index:2;
+left:40px;
+bottom:40px;
+}
+
+.banner-text h1{
+font-size:72px;
+color:#bb33ff;
+letter-spacing:4px;
+animation:glitch 2s infinite;
+text-shadow:
+2px 0 red,
+-2px 0 blue,
+0 0 15px #bb33ff;
+}
+
+.banner-text p{
+font-size:22px;
+color:#dddddd;
+margin-top:8px;
+}
+
+@keyframes glitch{
+0%{transform:translate(0);}
+20%{transform:translate(-2px,2px);}
+40%{transform:translate(2px,-2px);}
+60%{transform:translate(-2px,-1px);}
+80%{transform:translate(1px,2px);}
+100%{transform:translate(0);}
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+background:
+linear-gradient(
+145deg,
+#050505,
+#0d0013
+);
+border:2px solid #bb33ff;
+border-radius:18px;
+padding:20px;
+transition:0.3s;
+box-shadow:
+0 0 10px rgba(187,51,255,0.25);
+}
+
+.card:hover{
+background:#180020;
+transform:translateY(-5px);
+}
+
+.card h3{
+margin-bottom:12px;
+color:#bb33ff;
+}
+
+/* LINKS */
+
+.links{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.links a{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+padding:12px 14px;
+background:black;
+border:1px solid #00ff66;
+border-radius:12px;
+color:#00ff66;
+transition:0.3s;
+}
+
+.links a img{
+width:24px;
+height:24px;
+}
+
+.links a:hover{
+background:#00ff66;
+color:black;
+transform:translateY(-3px);
+box-shadow:
+0 0 12px #00ff66;
+}
+
+/* TERMINAL */
+
+.terminal{
+margin-top:25px;
+background:black;
+border:2px solid #bb33ff;
+border-radius:15px;
+overflow:hidden;
+box-shadow:
+0 0 15px rgba(187,51,255,0.3);
+}
+
+.terminal-header{
+background:#140018;
+padding:10px;
+color:#bb33ff;
+border-bottom:1px solid #bb33ff;
+font-weight:bold;
+}
+
+.terminal-body{
+padding:18px;
+line-height:1.8;
+color:#00ff66;
+font-size:15px;
+}
+
+/* FOOTER */
+
+.footer{
+margin-top:20px;
+padding:18px;
+border:2px solid #bb33ff;
+border-radius:15px;
+background:#070007;
+color:#00ff66;
+line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="sidebar">
+
+<div class="logo">FSOCIETY</div>
+
+<div class="nav-btn">🏠 Dashboard</div>
+<div class="nav-btn">🎬 Movies</div>
+<div class="nav-btn">🎮 Games</div>
+<div class="nav-btn">💻 Coding</div>
+<div class="nav-btn">🤖 AI Tools</div>
+<div class="nav-btn">📚 School</div>
+
+<div class="system-box">
+User: fsociety<br>
+Access: Granted<br>
+Status: ONLINE<br>
+Level: Root Access
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>FSOCIETY PORTAL</h1>
+
+<div style="display:flex;align-items:center;gap:15px;">
+
+<input
+type="text"
+id="searchBar"
+placeholder="Search portal..."
+onkeyup="searchPortal()">
+
+<div class="clock" id="clock">
+00:00:00
+</div>
+
+</div>
+
+</div>
+
+<!-- BANNER -->
+
+<div class="banner">
+
+<div class="overlay"></div>
+
+<img src="https://images6.alphacoders.com/701/701269.jpg">
+
+<div class="banner-text">
+<h1>FSOCIETY</h1>
+<p>CONTROL IS AN ILLUSION</p>
+</div>
+
+</div>
+
+<!-- GRID -->
+
+<div class="grid">
+
+<!-- MOVIES -->
+
+<div class="card">
+
+<h3>🎬 MOVIES + TV</h3>
+
+<div class="links">
+
+<a href="https://youtube.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+YouTube
+</a>
+
+<a href="https://netflix.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5977/5977590.png">
+Netflix
+</a>
+
+<a href="https://hulu.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732228.png">
+Hulu
+</a>
+
+<a href="https://disneyplus.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968885.png">
+Disney+
+</a>
+
+<a href="https://primevideo.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Prime Video
+</a>
+
+<a href="https://crunchyroll.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Crunchyroll
+</a>
+
+<a href="https://hianime.to" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/889/889706.png">
+HiAnime
+</a>
+
+</div>
+
+</div>
+
+<!-- GAMES -->
+
+<div class="card">
+
+<h3>🎮 GAMES</h3>
+
+<div class="links">
+
+<a href="https://crazygames.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/686/686589.png">
+CrazyGames
+</a>
+
+<a href="https://poki.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+Poki
+</a>
+
+<a href="https://roblox.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968917.png">
+Roblox
+</a>
+
+<a href="https://store.steampowered.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Steam
+</a>
+
+<a href="https://itch.io" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+itch.io
+</a>
+
+<a href="https://epicgames.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Epic Games
+</a>
+
+<a href="https://now.gg" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+Now.gg
+</a>
+
+</div>
+
+</div>
+
+<!-- CODING -->
+
+<div class="card">
+
+<h3>💻 CODING</h3>
+
+<div class="links">
+
+<a href="https://github.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/25/25231.png">
+GitHub
+</a>
+
+<a href="https://replit.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Replit
+</a>
+
+<a href="https://codepen.io" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111501.png">
+CodePen
+</a>
+
+<a href="https://stackoverflow.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111628.png">
+StackOverflow
+</a>
+
+<a href="https://w3schools.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732212.png">
+W3Schools
+</a>
+
+<a href="https://freecodecamp.org" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+FreeCodeCamp
+</a>
+
+<a href="https://developer.mozilla.org" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+MDN
+</a>
+
+<a href="https://vercel.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Vercel
+</a>
+
+</div>
+
+</div>
+
+<!-- AI -->
+
+<div class="card">
+
+<h3>🤖 AI TOOLS</h3>
+
+<div class="links">
+
+<a href="https://chat.openai.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+ChatGPT
+</a>
+
+<a href="https://claude.ai" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968704.png">
+Claude
+</a>
+
+<a href="https://gemini.google.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+Gemini
+</a>
+
+<a href="https://perplexity.ai" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Perplexity
+</a>
+
+<a href="https://character.ai" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+Character AI
+</a>
+
+<a href="https://huggingface.co" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+HuggingFace
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TERMINAL -->
+
+<div class="terminal">
+
+<div class="terminal-header">
+terminal.exe
+</div>
+
+<div class="terminal-body">
+
+> ACCESS GRANTED<br>
+> ESTABLISHING ENCRYPTED CONNECTION...<br>
+> CONNECTING TO DARKNET NODES...<br>
+> MASKING USER IDENTITY...<br>
+> SURVEILLANCE BYPASSED<br>
+> ROOT ACCESS ENABLED<br>
+> WARNING: TRACE DETECTED<br>
+> RUNNING fsociety.exe<br>
+> CONTROL IS AN ILLUSION<br>
+
+</div>
+
+</div>
+
+<div class="footer">
+root@fsociety:~# whoami<br>
+fsociety user authenticated<br>
+Portal Status: ACTIVE
+</div>
+
+</div>
+
+<script>
+
+/* CLOCK */
+
+function updateClock(){
+document.getElementById("clock")
+.innerHTML =
+new Date().toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+/* SEARCH */
+
+function searchPortal(){
+
+let input =
+document
+.getElementById("searchBar")
+.value
+.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+if(card.innerText
+.toLowerCase()
+.includes(input)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+/* MATRIX */
+
+const canvas =
+document.getElementById("matrix");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+const letters =
+"01FSOCIETYMRROBOT";
+
+const fontSize = 14;
+
+const columns =
+canvas.width / fontSize;
+
+const drops = [];
+
+for(let i=0;i<columns;i++){
+drops[i]=1;
+}
+
+function draw(){
+
+ctx.fillStyle =
+"rgba(0,0,0,0.05)";
+
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+ctx.fillStyle =
+"#bb33ff";
+
+ctx.font =
+fontSize + "px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text =
+letters.charAt(
+Math.floor(
+Math.random() *
+letters.length
+)
+);
+
+ctx.fillText(
+text,
+i*fontSize,
+drops[i]*fontSize
+);
+
+if(
+drops[i]*fontSize >
+canvas.height &&
+Math.random() > 0.975
+){
+drops[i]=0;
+}
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,33);
+
+</script>
+
+</body>
+</html>
