@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSOCIETY TERMINAL</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: Consolas, monospace;
+    overflow: hidden;
+}
+
+#matrix {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#loginScreen, #terminalScreen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    border: 2px solid #00ff00;
+    padding: 30px;
+    width: 500px;
+    background: rgba(0,0,0,0.9);
+    box-shadow: 0 0 20px #00ff00;
+}
+
+h1 {
+    text-align: center;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    font-family: Consolas;
+    margin-top: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: black;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    cursor: pointer;
+    font-family: Consolas;
+}
+
+button:hover {
+    background: #00ff00;
+    color: black;
+}
+
+#terminalScreen {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#output {
+    width: 100%;
+    height: 90%;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+#commandLine {
+    width: 100%;
+    display: flex;
+}
+
+#cmdInput {
+    flex: 1;
+    background: black;
+    border: none;
+    color: #00ff00;
+    font-size: 16px;
+    outline: none;
+}
+
+a {
+    color: #00ff00;
+}
+
+.glow {
+    text-shadow: 0 0 10px #00ff00;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="loginScreen">
+    <div class="box">
+        <h1>FSOCIETY ACCESS</h1>
+        <p>ENTER PASSWORD</p>
+        <input type="password" id="password">
+        <button onclick="login()">ACCESS</button>
+        <p id="error"></p>
+    </div>
+</div>
+
+<div id="terminalScreen">
+    <div id="output"></div>
+
+    <div id="commandLine">
+        <span class="glow">root@fsociety:~$ </span>
+        <input type="text" id="cmdInput" autofocus>
+    </div>
+</div>
+
+<script>
+
+// MATRIX EFFECT
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%^&*";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#00ff00";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    }
+}
+
+setInterval(drawMatrix, 33);
+
+// LOGIN
+function login() {
+
+    const pass = document.getElementById('password').value;
+
+    if(pass === "mrtoborxz") {
+
+        document.getElementById('loginScreen').style.display = "none";
+        document.getElementById('terminalScreen').style.display = "flex";
+
+        bootSequence();
+
+    } else {
+
+        document.getElementById('error').innerText = "ACCESS DENIED";
+    }
+}
+
+// TERMINAL
+const output = document.getElementById('output');
+const input = document.getElementById('cmdInput');
+
+function print(text) {
+    output.innerHTML += text + "\n";
+    output.scrollTop = output.scrollHeight;
+}
+
+function bootSequence() {
+
+    const lines = [
+        "BOOTING FSOCIETY SYSTEM...",
+        "Loading modules...",
+        "Connecting to darknet...",
+        "Bypassing firewall...",
+        "Access granted.",
+        "",
+        "Type 'help' for commands."
+    ];
+
+    let i = 0;
+
+    const interval = setInterval(() => {
+
+        print(lines[i]);
+        i++;
+
+        if(i >= lines.length)
+            clearInterval(interval);
+
+    }, 700);
+}
+
+input.addEventListener("keydown", function(e) {
+
+    if(e.key === "Enter") {
+
+        const cmd = input.value.trim().toLowerCase();
+
+        print("root@fsociety:~$ " + cmd);
+
+        handleCommand(cmd);
+
+        input.value = "";
+    }
+});
+
+function handleCommand(cmd) {
+
+    if(cmd === "help") {
+
+        print(`
+COMMANDS:
+
+help
+clear
+youtube
+github
+movies
+games
+hack
+whoami
+matrix
+macfix
+wine
+crossover
+whisky
+portingkit
+gptk
+
+        `);
+    }
+
+    else if(cmd === "clear") {
+        output.innerHTML = "";
+    }
+
+    else if(cmd === "youtube") {
+        window.open("https://youtube.com", "_blank");
+        print("Opening YouTube...");
+    }
+
+    else if(cmd === "github") {
+        window.open("https://github.com", "_blank");
+        print("Opening GitHub...");
+    }
+
+    else if(cmd === "movies") {
+        window.open("https://movie-web.app", "_blank");
+        print("Opening movie site...");
+    }
+
+    else if(cmd === "games") {
+        window.open("https://crazygames.com", "_blank");
+        print("Opening games...");
+    }
+
+    else if(cmd === "hack") {
+        fakeHack();
+    }
+
+    else if(cmd === "whoami") {
+        print("You are fsociety.");
+    }
+
+    else if(cmd === "matrix") {
+        print("Wake up, Neo...");
+    }
+
+    // MACOS GAME TOOLKIT
+    else if(cmd === "macfix") {
+
+        print(`
+
+MACOS GAME TOOLKIT
+
+1. Wine
+2. CrossOver
+3. Whisky
+4. Porting Kit
+5. Apple Game Porting Toolkit
+
+COMMANDS:
+
+wine
+crossover
+whisky
+portingkit
+gptk
+
+        `);
+    }
+
+    else if(cmd === "wine") {
+        window.open("https://www.winehq.org/", "_blank");
+        print("Opening Wine...");
+    }
+
+    else if(cmd === "crossover") {
+        window.open("https://www.codeweavers.com/crossover", "_blank");
+        print("Opening CrossOver...");
+    }
+
+    else if(cmd === "whisky") {
+        window.open("https://getwhisky.app/", "_blank");
+        print("Opening Whisky...");
+    }
+
+    else if(cmd === "portingkit") {
+        window.open("https://www.portingkit.com/", "_blank");
+        print("Opening Porting Kit...");
+    }
+
+    else if(cmd === "gptk") {
+        window.open("https://developer.apple.com/games/game-porting-toolkit/", "_blank");
+        print("Opening Apple Game Porting Toolkit...");
+    }
+
+    else {
+        print("Unknown command.");
+    }
+}
+
+// FAKE HACKING ANIMATION
+function fakeHack() {
+
+    const hackingLines = [
+        "Injecting payload...",
+        "Stealing passwords...",
+        "Accessing secure server...",
+        "Decrypting files...",
+        "Uploading virus...",
+        "Hack complete."
+    ];
+
+    let i = 0;
+
+    const interval = setInterval(() => {
+
+        print(hackingLines[i]);
+
+        i++;
+
+        if(i >= hackingLines.length)
+            clearInterval(interval);
+
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
